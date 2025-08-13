@@ -21,4 +21,32 @@ public class Bibliotheque {
         }
     }
 
+    // Sauvegarde dans un fichier
+    public void sauvegarder(String nomFichier) {
+        try (FileWriter fw = new FileWriter(nomFichier)) {
+            for (Livre l : livres) {
+                fw.write(l.getTitre() + ";" + l.getAuteur() + ";" + l.getAnnee() + "\n");
+            }
+            System.out.println("Données sauvegardées !");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Chargement depuis un fichier
+    public void charger(String nomFichier) {
+        livres.clear();
+        try (BufferedReader br = new BufferedReader(new FileReader(nomFichier))) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                String[] parts = ligne.split(";");
+                if (parts.length == 3) {
+                    livres.add(new Livre(parts[0], parts[1], Integer.parseInt(parts[2])));
+                }
+            }
+            System.out.println("Données chargées !");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
